@@ -243,18 +243,18 @@ export class HallLayoutBuilderComponent implements OnInit {
 
   seatCellClass(seat: SeatSlot): string {
     if (seat.type === 'AISLE') {
-      return 'bg-zinc-100 text-zinc-400 border-dashed border-zinc-300';
+      return 'bg-transparent text-slate-600 border-dashed border-white/15';
     }
     if (seat.type === 'RECLINER') {
-      return 'bg-purple-700 text-white border-purple-900';
+      return 'bg-purple-600 text-white border-purple-400/50';
     }
     if (seat.type === 'PREMIUM') {
-      return 'bg-amber-600 text-white border-amber-800';
+      return 'bg-amber-600 text-white border-amber-400/50';
     }
     if (seat.type === 'WHEELCHAIR') {
-      return 'bg-sky-700 text-white border-sky-900';
+      return 'bg-sky-600 text-white border-sky-400/50';
     }
-    return 'bg-slate-700 text-white border-slate-900';
+    return 'bg-slate-700 text-slate-100 border-slate-500/60';
   }
 
   private createInitialRows(rowCount: number, colCount: number): HallRow[] {

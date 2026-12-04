@@ -1,11 +1,11 @@
 /* Page Layout */
 .seat-page {
-  @apply max-w-6xl mx-auto px-4 py-6 md:p-8 space-y-6 text-slate-100;
+  @apply max-w-6xl mx-auto px-4 py-6 md:p-8 space-y-6 text-slate-100 animate-fade-in;
 }
 
 /* Top Navigation Bar */
 .top-bar {
-  @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-900/90 border border-slate-800/80 shadow-lg backdrop-blur-md;
+  @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-900/60 border border-white/5 shadow-xl shadow-black/20 backdrop-blur-md animate-fade-up;
 }
 
 .page-title {
@@ -21,7 +21,7 @@
 }
 
 .mono-pill {
-  @apply font-mono text-xs px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700/60 text-slate-200 font-semibold;
+  @apply font-mono text-xs px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-200 font-semibold;
 }
 
 /* Websocket Badge */
@@ -30,7 +30,7 @@
 }
 
 .ws-badge {
-  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors;
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors duration-500;
 }
 
 .ws-badge--live {
@@ -42,12 +42,13 @@
 }
 
 .ws-dot {
-  @apply w-2 h-2 rounded-full bg-current animate-pulse;
+  @apply w-2 h-2 rounded-full bg-current animate-soft-pulse;
 }
 
 /* Legend */
 .legend-bar {
-  @apply flex flex-wrap items-center justify-center gap-4 sm:gap-8 px-5 py-3 rounded-xl bg-slate-900/50 border border-slate-800/60 text-xs text-slate-300;
+  @apply flex flex-wrap items-center justify-center gap-4 sm:gap-8 px-5 py-3 rounded-xl bg-slate-900/40 border border-white/5 text-xs text-slate-300 animate-fade-up;
+  animation-delay: 60ms;
 }
 
 .legend-item {
@@ -76,11 +77,11 @@
 
 /* Alerts */
 .alert-error {
-  @apply flex items-center gap-3 bg-rose-950/60 border border-rose-600/40 text-rose-200 px-4 py-3 rounded-xl text-sm shadow-sm;
+  @apply flex items-center gap-3 bg-rose-500/10 border border-rose-500/30 text-rose-200 px-4 py-3 rounded-xl text-sm animate-scale-in;
 }
 
 .alert-info {
-  @apply flex items-center gap-3 bg-sky-950/60 border border-sky-600/40 text-sky-200 px-4 py-3 rounded-xl text-sm shadow-sm;
+  @apply flex items-center gap-3 bg-sky-500/10 border border-sky-500/30 text-sky-200 px-4 py-3 rounded-xl text-sm animate-scale-in;
 }
 
 .alert-icon {
@@ -89,16 +90,17 @@
 
 /* Loading State */
 .loading-box {
-  @apply flex flex-col items-center justify-center gap-3 p-16 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-400 text-sm;
+  @apply flex flex-col items-center justify-center gap-3 p-16 rounded-2xl bg-slate-900/40 border border-white/5 text-slate-400 text-sm animate-fade-in;
 }
 
 .loading-spinner {
-  @apply w-7 h-7 rounded-full border-2 border-slate-600 border-t-rose-500 animate-spin;
+  @apply w-7 h-7 rounded-full border-2 border-slate-700 border-t-rose-500 animate-spin;
 }
 
 /* Hall Container & Screen Display */
 .hall-wrapper {
-  @apply relative p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-2xl backdrop-blur-sm overflow-hidden;
+  @apply relative p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/5 shadow-2xl shadow-black/30 backdrop-blur-sm overflow-hidden animate-fade-up;
+  animation-delay: 100ms;
 }
 
 .hall-matrix-scroll {
@@ -160,7 +162,7 @@
 
 /* Ergonomic Cinema Seat */
 .seat-unit {
-  @apply relative w-8 h-8 sm:w-9 sm:h-9 rounded-t-lg rounded-b-md flex flex-col items-center justify-end pb-1 border transition-all duration-150 cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900;
+  @apply relative w-8 h-8 sm:w-9 sm:h-9 rounded-t-lg rounded-b-md flex flex-col items-center justify-end pb-1 border transition-[transform,background-color,border-color,box-shadow,opacity] duration-200 ease-out cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900;
 }
 
 .seat-headrest {
@@ -173,15 +175,15 @@
 
 /* Seat States */
 .seat-unit--available {
-  @apply bg-slate-800/90 border-slate-600/70 text-slate-200 hover:border-emerald-400 hover:bg-slate-700 hover:-translate-y-0.5 shadow-sm;
+  @apply bg-slate-800 border-slate-600/70 text-slate-200 hover:border-rose-400/80 hover:bg-slate-700 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/40;
 }
 
 .seat-unit--available .seat-headrest {
-  @apply bg-slate-200;
+  @apply bg-slate-300;
 }
 
 .seat-unit--selected {
-  @apply bg-rose-600 border-rose-400 text-white shadow-[0_0_12px_rgba(244,63,94,0.45)] scale-105 z-10;
+  @apply bg-rose-600 border-rose-400 text-white shadow-[0_0_14px_rgba(244,63,94,0.5)] scale-105 z-10 animate-seat-pop;
 }
 
 .seat-unit--selected .seat-headrest {
@@ -206,7 +208,7 @@
 
 /* Bottom Dock & Checkout */
 .action-dock {
-  @apply sticky bottom-4 z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/95 border border-slate-700/60 shadow-2xl backdrop-blur-xl;
+  @apply sticky bottom-4 z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/85 border border-white/10 shadow-2xl shadow-black/50 backdrop-blur-xl animate-fade-up;
 }
 
 .summary-details {
@@ -246,11 +248,11 @@
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 text-white text-sm font-semibold tracking-wide shadow-lg shadow-rose-600/20 transition cursor-pointer disabled:cursor-not-allowed disabled:shadow-none;
+  @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 text-white text-sm font-semibold tracking-wide shadow-lg shadow-rose-600/25 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:shadow-none hover:-translate-y-px;
 }
 
 .btn-secondary {
-  @apply px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] disabled:opacity-50 text-slate-300 text-sm font-medium border border-slate-700 transition cursor-pointer disabled:cursor-not-allowed;
+  @apply px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-[0.98] disabled:opacity-50 text-slate-300 text-sm font-medium border border-white/10 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed;
 }
 
 .btn-spinner {

@@ -1,16 +1,16 @@
 /* Base Page & Ambient Layer */
 .selection-page {
-  @apply relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 min-h-screen font-sans;
+  @apply relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 min-h-screen font-sans animate-fade-in;
 }
 
 .ambient-glow {
-  @apply absolute w-96 h-96 rounded-full blur-[128px] pointer-events-none -z-10;
+  @apply absolute w-96 h-96 rounded-full blur-[128px] pointer-events-none -z-10 animate-glow-drift;
 }
 
 /* Glass Toolbar */
 .toolbar-bar {
-  @apply bg-slate-900/70 backdrop-blur-xl border border-slate-800/90 rounded-2xl p-4 sm:px-6 sm:py-4
-         flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xl shadow-black/40;
+  @apply bg-slate-900/60 backdrop-blur-xl border border-white/5 rounded-2xl p-4 sm:px-6 sm:py-4
+         flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl shadow-black/30 animate-fade-up;
 }
 
 .location-cluster {
@@ -39,11 +39,11 @@
 }
 
 .custom-select {
-  @apply appearance-none w-full h-10 pl-3.5 pr-9 bg-slate-950/90 border border-slate-700/80
-         hover:border-slate-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-slate-700/80
+  @apply appearance-none w-full h-10 pl-3.5 pr-9 bg-slate-950/60 border border-white/10
+         hover:border-white/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-white/10
          rounded-xl text-sm font-medium text-slate-100
-         focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500
-         transition-all cursor-pointer;
+         focus:outline-none focus:ring-2 focus:ring-rose-500/25 focus:border-rose-500/70
+         transition-all duration-200 cursor-pointer;
 }
 
 .custom-select option {
@@ -69,20 +69,21 @@
 
 /* Alert Notification */
 .error-toast {
-  @apply flex items-center gap-3 bg-rose-950/40 border border-rose-500/30 text-rose-200 px-4 py-3 rounded-2xl text-xs sm:text-sm backdrop-blur-md;
+  @apply flex items-center gap-3 bg-rose-950/40 border border-rose-500/30 text-rose-200 px-4 py-3 rounded-2xl text-xs sm:text-sm backdrop-blur-md animate-scale-in;
 }
 
 /* Movies Layout */
 .movies-container {
-  @apply space-y-6;
+  @apply space-y-6 animate-fade-up;
+  animation-delay: 80ms;
 }
 
 .section-headline-group {
-  @apply flex items-end justify-between border-b border-slate-800/60 pb-4;
+  @apply flex items-end justify-between border-b border-white/5 pb-4;
 }
 
 .section-indicator {
-  @apply w-2 h-2 rounded-full bg-rose-500 animate-pulse;
+  @apply w-2 h-2 rounded-full bg-rose-500 animate-soft-pulse shadow-[0_0_10px_rgba(244,63,94,0.7)];
 }
 
 .section-heading {
@@ -102,21 +103,41 @@
   @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6;
 }
 
+.movies-grid > .movie-card {
+  @apply animate-fade-up;
+}
+
+.movies-grid > .movie-card:nth-child(1) { animation-delay: 60ms; }
+.movies-grid > .movie-card:nth-child(2) { animation-delay: 110ms; }
+.movies-grid > .movie-card:nth-child(3) { animation-delay: 160ms; }
+.movies-grid > .movie-card:nth-child(4) { animation-delay: 210ms; }
+.movies-grid > .movie-card:nth-child(5) { animation-delay: 260ms; }
+.movies-grid > .movie-card:nth-child(n + 6) { animation-delay: 310ms; }
+
 .movie-card {
-  @apply relative text-left rounded-2xl border border-slate-800/80 bg-slate-900/40 overflow-hidden flex flex-col justify-between
-         transition-all duration-300 hover:border-slate-700 hover:shadow-xl hover:shadow-rose-950/20 hover:-translate-y-1.5 cursor-pointer;
+  @apply relative text-left rounded-2xl border border-white/5 bg-slate-900/60 overflow-hidden flex flex-col justify-between
+         transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out
+         hover:border-white/15 hover:shadow-2xl hover:shadow-black/50 hover:-translate-y-1.5 cursor-pointer;
 }
 
 .movie-card--selected {
-  @apply border-rose-500/90 ring-2 ring-rose-500/50 bg-slate-900/90 shadow-2xl shadow-rose-950/50;
+  @apply border-rose-500/80 ring-1 ring-rose-500/60 bg-slate-900 shadow-2xl shadow-rose-950/40;
 }
 
 .movie-poster {
-  @apply relative aspect-[3/4] w-full bg-gradient-to-t from-slate-900 via-slate-800 to-slate-950 overflow-hidden flex items-center justify-center;
+  @apply relative aspect-[3/4] w-full bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 overflow-hidden flex items-center justify-center;
+}
+
+.poster-initial {
+  @apply text-7xl font-black text-white/10 select-none transition-transform duration-500 ease-out;
+}
+
+.movie-card:hover .poster-initial {
+  @apply scale-110 text-white/15;
 }
 
 .poster-gradient-overlay {
-  @apply absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent;
+  @apply absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent;
 }
 
 .floating-badge {
@@ -149,20 +170,20 @@
 }
 
 .selected-pill-indicator {
-  @apply mx-4 mb-3.5 py-1 text-center text-[11px] font-semibold tracking-wide text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg flex items-center justify-center gap-1.5;
+  @apply mx-4 mb-3.5 py-1 text-center text-[11px] font-semibold tracking-wide text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg flex items-center justify-center gap-1.5 animate-scale-in;
 }
 
 .selected-dot {
-  @apply w-1.5 h-1.5 rounded-full bg-rose-500;
+  @apply w-1.5 h-1.5 rounded-full bg-rose-500 animate-soft-pulse;
 }
 
 /* Showtimes Area */
 .showtimes-section {
-  @apply bg-slate-900/50 backdrop-blur-2xl border border-slate-800/90 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl shadow-black/50;
+  @apply bg-slate-900/60 backdrop-blur-2xl border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl shadow-black/40 animate-fade-up;
 }
 
 .showtimes-header {
-  @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/80;
+  @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/5;
 }
 
 .showtimes-title {
@@ -178,17 +199,28 @@
 }
 
 .date-input {
-  @apply h-10 bg-slate-950/90 border border-slate-700/80 hover:border-slate-500 rounded-xl px-3.5
-         text-sm font-medium text-slate-100 focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20
-         transition-all cursor-pointer [color-scheme:dark];
+  @apply h-10 bg-slate-950/60 border border-white/10 hover:border-white/20 rounded-xl px-3.5
+         text-sm font-medium text-slate-100 focus:outline-none focus:border-rose-500/70 focus:ring-2 focus:ring-rose-500/20
+         transition-all duration-200 cursor-pointer [color-scheme:dark];
 }
 
 .shows-grid {
   @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
 }
 
+.shows-grid > .show-tile {
+  @apply animate-fade-up;
+}
+
+.shows-grid > .show-tile:nth-child(1) { animation-delay: 40ms; }
+.shows-grid > .show-tile:nth-child(2) { animation-delay: 90ms; }
+.shows-grid > .show-tile:nth-child(3) { animation-delay: 140ms; }
+.shows-grid > .show-tile:nth-child(4) { animation-delay: 190ms; }
+.shows-grid > .show-tile:nth-child(n + 5) { animation-delay: 240ms; }
+
 .show-tile {
-  @apply bg-slate-950/60 hover:bg-slate-900/70 border border-slate-800/80 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all duration-200;
+  @apply bg-slate-950/50 hover:bg-slate-900/80 border border-white/5 hover:border-white/15 rounded-2xl p-5 flex flex-col justify-between gap-5
+         transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30;
 }
 
 .show-tile-main {
@@ -216,12 +248,12 @@
 }
 
 .seat-cta-btn {
-  @apply w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-rose-600 border border-slate-700/70 hover:border-rose-500 text-slate-200 hover:text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm;
+  @apply w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-rose-600 border border-white/10 hover:border-rose-500 text-slate-200 hover:text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] hover:shadow-lg hover:shadow-rose-600/25;
 }
 
 /* Empty & Loading States */
 .state-placeholder {
-  @apply bg-slate-900/30 border border-dashed border-slate-800/90 rounded-2xl p-10 text-center flex flex-col items-center justify-center;
+  @apply bg-slate-900/30 border border-dashed border-white/10 rounded-2xl p-10 text-center flex flex-col items-center justify-center animate-fade-up;
 }
 
 .placeholder-icon {
@@ -233,5 +265,11 @@
 }
 
 .skeleton-card {
-  @apply aspect-[3/4] rounded-2xl bg-slate-800/40 animate-pulse border border-slate-800/50;
+  @apply relative aspect-[3/4] rounded-2xl bg-slate-900/70 border border-white/5 overflow-hidden;
+}
+
+.skeleton-card::after {
+  content: '';
+  @apply absolute inset-0 -translate-x-full animate-shimmer;
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
 }

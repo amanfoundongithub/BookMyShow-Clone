@@ -5,7 +5,7 @@
 }
 
 .scheduler-container {
-  @apply max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-6;
+  @apply max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-6 animate-fade-up;
 }
 
 /* Header */
@@ -35,15 +35,15 @@
 
 /* Alerts */
 .alert {
-  @apply rounded-xl border px-4 py-3 text-sm font-medium shadow-sm flex items-center gap-2.5;
+  @apply rounded-xl border px-4 py-3 text-sm font-medium shadow-sm flex items-center gap-2.5 animate-scale-in;
 }
 
 .alert-error {
-  @apply bg-rose-50 border-rose-200 text-rose-800;
+  @apply bg-rose-500/10 border-rose-500/30 text-rose-200;
 }
 
 .alert-success {
-  @apply bg-emerald-50 border-emerald-200 text-emerald-900;
+  @apply bg-emerald-500/10 border-emerald-500/30 text-emerald-200;
 }
 
 .alert-dot {
@@ -60,7 +60,9 @@
 
 /* Main Card */
 .scheduler-card {
-  @apply rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden;
+  @apply rounded-2xl border border-white/5 bg-slate-900/60 shadow-xl shadow-black/20 overflow-hidden animate-fade-up;
+  animation-delay: 80ms;
+  animation-fill-mode: backwards;
 }
 
 .card-section {
@@ -68,15 +70,15 @@
 }
 
 .section-heading {
-  @apply pb-4 border-b border-slate-100;
+  @apply pb-4 border-b border-white/5;
 }
 
 .section-title {
-  @apply text-base font-semibold text-slate-900 tracking-tight;
+  @apply text-base font-semibold text-white tracking-tight;
 }
 
 .section-desc {
-  @apply text-xs text-slate-500 mt-0.5;
+  @apply text-xs text-slate-400 mt-0.5;
 }
 
 .form-grid {
@@ -85,7 +87,7 @@
 
 /* Form Controls */
 .field-label {
-  @apply block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5;
+  @apply block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5;
 }
 
 .input-wrap {
@@ -93,7 +95,11 @@
 }
 
 .field-input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-500/10;
+  @apply w-full rounded-lg border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 hover:border-white/20 focus:border-rose-500/70 focus:ring-2 focus:ring-rose-500/20 focus:outline-none transition-all duration-200 [color-scheme:dark];
+}
+
+.field-input:read-only {
+  @apply bg-slate-900/40 text-slate-400;
 }
 
 .field-select {
@@ -106,7 +112,7 @@
 
 /* Pricing Section */
 .pricing-section {
-  @apply px-6 sm:px-8 py-6 bg-slate-50/70 border-t border-slate-100 space-y-4;
+  @apply px-6 sm:px-8 py-6 bg-slate-950/40 border-t border-white/5 space-y-4;
 }
 
 .pricing-header {
@@ -114,11 +120,11 @@
 }
 
 .pricing-heading {
-  @apply text-xs font-bold uppercase tracking-wider text-slate-600;
+  @apply text-xs font-bold uppercase tracking-wider text-slate-300;
 }
 
 .pricing-currency-badge {
-  @apply text-xs font-semibold text-slate-500 bg-white border border-slate-200 rounded-md px-2 py-0.5;
+  @apply text-xs font-semibold text-slate-400 bg-slate-800 border border-white/10 rounded-md px-2 py-0.5;
 }
 
 .pricing-grid {
@@ -126,11 +132,11 @@
 }
 
 .tier-box {
-  @apply rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-sm space-y-1.5;
+  @apply rounded-xl border border-white/5 bg-slate-900/60 p-3.5 shadow-sm space-y-1.5 hover:border-white/10 transition-all duration-200;
 }
 
 .pricing-label {
-  @apply block text-xs font-semibold text-slate-700;
+  @apply block text-xs font-semibold text-slate-300;
 }
 
 .price-input-wrap {
@@ -147,9 +153,9 @@
 
 /* Footer */
 .scheduler-footer {
-  @apply flex items-center justify-end px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-100;
+  @apply flex items-center justify-end px-6 sm:px-8 py-4 bg-slate-950/40 border-t border-white/5;
 }
 
 .submit-btn {
-  @apply inline-flex items-center justify-center rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition cursor-pointer;
+  @apply inline-flex items-center justify-center rounded-lg bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 hover:bg-rose-500 hover:-translate-y-px focus:outline-none focus:ring-2 focus:ring-rose-500/40 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-500 disabled:shadow-none disabled:translate-y-0 disabled:pointer-events-none transition-all duration-200 cursor-pointer;
 }

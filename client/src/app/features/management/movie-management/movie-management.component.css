@@ -5,7 +5,7 @@
 }
 
 .movie-container {
-  @apply mx-auto max-w-6xl space-y-6 p-6;
+  @apply animate-fade-up mx-auto max-w-6xl space-y-6 p-6;
 }
 
 .movie-header,
@@ -18,36 +18,44 @@
 }
 
 .movie-subtitle {
-  @apply text-sm text-slate-300;
+  @apply text-sm text-slate-400;
 }
 
 .movie-count {
-  @apply rounded-lg border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-200 shadow-sm;
+  @apply rounded-lg border border-white/10 bg-slate-900/60 px-4 py-2 text-sm font-semibold text-slate-200 shadow-lg shadow-black/20;
 }
 
 .alert-error {
-  @apply flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700;
+  @apply animate-scale-in flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200;
 }
 
 .alert-success {
-  @apply rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700;
+  @apply animate-scale-in rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200;
 }
 
 .retry-btn {
-  @apply font-semibold underline underline-offset-2;
+  @apply font-semibold underline underline-offset-2 transition-all duration-200 hover:text-white;
 }
 
 .movie-form-card,
 .catalog-card {
-  @apply space-y-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm;
+  @apply animate-fade-up space-y-5 rounded-xl border border-white/5 bg-slate-900/60 p-5 shadow-xl shadow-black/20;
+}
+
+.movie-form-card {
+  animation-delay: 80ms;
+}
+
+.catalog-card {
+  animation-delay: 140ms;
 }
 
 .section-title {
-  @apply text-base font-semibold text-slate-900;
+  @apply text-base font-semibold text-white;
 }
 
 .section-subtitle {
-  @apply text-sm text-slate-500;
+  @apply text-sm text-slate-400;
 }
 
 .form-grid {
@@ -59,24 +67,24 @@
 }
 
 .field-label {
-  @apply mb-1 block text-xs font-semibold uppercase text-slate-500;
+  @apply mb-1 block text-xs font-semibold uppercase text-slate-400;
 }
 
 .optional-label {
-  @apply ml-1 font-normal normal-case text-slate-400;
+  @apply ml-1 font-normal normal-case text-slate-500;
 }
 
 .field-input,
 .search-input {
-  @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400;
+  @apply w-full rounded-lg border border-white/10 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 transition-all duration-200 [color-scheme:dark] placeholder:text-slate-500 hover:border-white/20 focus:border-rose-500/70 focus:outline-none focus:ring-2 focus:ring-rose-500/20 disabled:cursor-not-allowed disabled:bg-slate-900/40 disabled:text-slate-500;
 }
 
 .field-input:read-only {
-  @apply bg-slate-50 text-slate-500;
+  @apply bg-slate-900/40 text-slate-400;
 }
 
 .field-select {
-  @apply bg-white;
+  @apply bg-slate-950/60;
 }
 
 .dropdown-control {
@@ -84,7 +92,7 @@
 }
 
 .dropdown-trigger {
-  @apply flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm text-slate-700 transition hover:border-slate-400 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400;
+  @apply flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border border-white/10 bg-slate-950/60 px-3 py-2 text-left text-sm text-slate-100 transition-all duration-200 hover:border-white/20 focus:border-rose-500/70 focus:outline-none focus:ring-2 focus:ring-rose-500/20 disabled:cursor-not-allowed disabled:bg-slate-900/40 disabled:text-slate-500;
 }
 
 .dropdown-trigger > span:first-child {
@@ -96,27 +104,27 @@
 }
 
 .select-all-btn {
-  @apply shrink-0 rounded-lg border border-indigo-200 px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply shrink-0 rounded-lg border border-indigo-500/25 bg-indigo-500/10 px-3 py-2 text-xs font-semibold text-indigo-300 transition-all duration-200 hover:bg-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .dropdown-menu {
-  @apply mt-2 max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 shadow-lg;
+  @apply animate-scale-in mt-2 max-h-56 overflow-y-auto rounded-lg border border-white/10 bg-slate-900 p-2 text-slate-200 shadow-2xl shadow-black/50;
 }
 
 .dropdown-option {
-  @apply flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-sm text-slate-700 transition hover:bg-slate-50;
+  @apply flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-sm text-slate-200 transition-all duration-200 hover:bg-white/5;
 }
 
 .dropdown-option input {
-  @apply rounded border-slate-300 text-indigo-600 focus:ring-indigo-600;
+  @apply rounded border-white/20 bg-slate-700 text-rose-600 focus:ring-rose-500/30;
 }
 
 .city-state {
-  @apply ml-1 text-xs text-slate-400;
+  @apply ml-1 text-xs text-slate-500;
 }
 
 .field-hint {
-  @apply mt-1 text-xs text-slate-500;
+  @apply mt-1 text-xs text-slate-400;
 }
 
 .form-footer,
@@ -125,36 +133,36 @@
 }
 
 .form-footer {
-  @apply justify-between border-t border-slate-100 pt-4;
+  @apply justify-between border-t border-white/5 pt-4;
 }
 
 .active-toggle {
-  @apply inline-flex items-center gap-2 text-sm font-medium text-slate-700;
+  @apply inline-flex items-center gap-2 text-sm font-medium text-slate-300;
 }
 
 .active-toggle input {
-  @apply rounded border-slate-300 text-indigo-600 focus:ring-indigo-600;
+  @apply rounded border-white/20 bg-slate-700 text-rose-600 focus:ring-rose-500/30;
 }
 
 .submit-btn {
-  @apply rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 transition-all duration-200 hover:-translate-y-px hover:bg-rose-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500 disabled:shadow-none disabled:hover:translate-y-0;
 }
 
 .cancel-btn,
 .edit-btn,
 .delete-btn,
 .confirm-delete-btn {
-  @apply rounded-lg border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .cancel-btn,
 .edit-btn {
-  @apply border-slate-300 text-slate-700 hover:bg-slate-50;
+  @apply border-white/10 bg-white/5 text-slate-200 hover:bg-white/10;
 }
 
 .delete-btn,
 .confirm-delete-btn {
-  @apply border-red-200 text-red-700 hover:bg-red-50;
+  @apply border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20;
 }
 
 .search-input {
@@ -162,11 +170,11 @@
 }
 
 .empty-state {
-  @apply rounded-lg bg-slate-50 px-4 py-10 text-center text-sm text-slate-500;
+  @apply rounded-lg bg-slate-950/40 px-4 py-10 text-center text-sm text-slate-400;
 }
 
 .table-wrap {
-  @apply overflow-x-auto;
+  @apply overflow-x-auto rounded-xl border border-white/5;
 }
 
 .movie-table {
@@ -174,31 +182,35 @@
 }
 
 .movie-table th {
-  @apply whitespace-nowrap border-b border-slate-200 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  @apply whitespace-nowrap border-b border-white/5 bg-slate-900 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-slate-400;
 }
 
 .movie-table td {
-  @apply border-b border-slate-100 px-3 py-3 text-slate-600;
+  @apply border-b border-white/5 px-3 py-3 text-slate-300 transition-colors;
+}
+
+.movie-table tbody tr {
+  @apply transition-colors hover:bg-white/[0.03];
 }
 
 .movie-title-cell {
-  @apply min-w-40 font-semibold text-slate-900;
+  @apply min-w-40 font-semibold text-white;
 }
 
 .movie-id {
-  @apply rounded bg-slate-100 px-2 py-1 font-mono text-xs text-slate-600;
+  @apply rounded border border-white/10 bg-slate-800 px-2 py-1 font-mono text-xs text-slate-300;
 }
 
 .table-secondary {
-  @apply mt-1 block text-xs text-slate-500;
+  @apply mt-1 block text-xs text-slate-400;
 }
 
 .status-badge {
-  @apply rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700;
+  @apply rounded-full border border-emerald-500/25 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300;
 }
 
 .status-badge--inactive {
-  @apply bg-slate-100 text-slate-600;
+  @apply border-white/10 bg-slate-800 text-slate-400;
 }
 
 .actions-cell {
@@ -210,17 +222,17 @@
 }
 
 .delete-prompt {
-  @apply mr-2 text-xs font-medium text-red-700;
+  @apply mr-2 text-xs font-medium text-rose-300;
 }
 
 .pagination-controls {
-  @apply flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4;
+  @apply flex flex-wrap items-center justify-between gap-4 border-t border-white/5 pt-4;
 }
 
 .pagination-summary,
 .page-size-control,
 .page-indicator {
-  @apply text-xs text-slate-500;
+  @apply text-xs text-slate-400;
 }
 
 .pagination-actions {
@@ -232,9 +244,9 @@
 }
 
 .page-size-select {
-  @apply rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-700 focus:border-indigo-600 focus:outline-none;
+  @apply rounded-md border border-white/10 bg-slate-950/60 px-2 py-1.5 text-xs text-slate-100 transition-all duration-200 hover:border-white/20 focus:border-rose-500/70 focus:outline-none focus:ring-2 focus:ring-rose-500/20;
 }
 
 .page-btn {
-  @apply rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40;
+  @apply rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-all duration-200 hover:bg-white/10 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }

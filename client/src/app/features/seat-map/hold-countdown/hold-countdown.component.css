@@ -1,13 +1,13 @@
 .countdown-box {
-  @apply inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg border text-sm font-medium bg-amber-950/50 border-amber-700/70 text-amber-200;
+  @apply inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border text-sm font-medium bg-amber-500/10 border-amber-500/30 text-amber-200 transition-colors duration-500 animate-scale-in;
 }
 
 .countdown-box--urgent {
-  @apply bg-rose-950/60 border-rose-600 text-rose-200;
+  @apply bg-rose-500/10 border-rose-500/50 text-rose-200 animate-soft-pulse;
 }
 
 .countdown-box--expired {
-  @apply bg-slate-900 border-slate-700 text-slate-400;
+  @apply bg-white/5 border-white/10 text-slate-400 animate-none;
 }
 
 .countdown-label {

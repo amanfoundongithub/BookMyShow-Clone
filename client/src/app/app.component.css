@@ -1,12 +1,18 @@
 .app-shell {
-  @apply min-h-screen text-slate-100 flex flex-col bg-slate-950;
+  @apply min-h-screen text-slate-100 flex flex-col bg-slate-950 relative isolate;
+}
+
+/* Soft ambient lighting behind all content */
+.app-shell::before {
+  content: '';
+  @apply fixed inset-0 -z-10 pointer-events-none;
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(225, 29, 72, 0.14), transparent 36%),
-    radial-gradient(circle at 88% 8%, rgba(79, 70, 229, 0.1), transparent 34%);
+    radial-gradient(ellipse 60% 40% at 15% -5%, rgba(244, 63, 94, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 0%, rgba(99, 102, 241, 0.07), transparent 70%);
 }
 
 .app-header {
-  @apply sticky top-0 z-20 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/90 shadow-lg shadow-black/25;
+  @apply sticky top-0 z-20 bg-slate-950/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/5 animate-fade-down;
 }
 
 .header-inner {
@@ -14,19 +20,23 @@
 }
 
 .header-left {
-  @apply flex flex-wrap items-center gap-x-6 gap-y-2;
+  @apply flex flex-wrap items-center gap-x-8 gap-y-2;
 }
 
 .brand-link {
-  @apply inline-flex items-center gap-2.5 text-white font-bold tracking-tight transition hover:opacity-95;
+  @apply inline-flex items-center gap-2.5 text-white font-bold tracking-tight transition-opacity duration-200 hover:opacity-90;
 }
 
 .brand-badge {
-  @apply px-2.5 py-1 rounded-lg bg-gradient-to-br from-rose-500 via-rose-600 to-red-700 text-white text-xs font-black tracking-wider shadow-md shadow-rose-950/80 border border-rose-400/30;
+  @apply px-2 py-1 rounded-md bg-rose-600 text-white text-[11px] font-extrabold tracking-wider shadow-lg shadow-rose-600/25 ring-1 ring-inset ring-white/15 transition-transform duration-300;
+}
+
+.brand-link:hover .brand-badge {
+  @apply -rotate-3 scale-105;
 }
 
 .brand-title {
-  @apply text-base sm:text-lg font-semibold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent;
+  @apply text-base sm:text-lg font-semibold text-white;
 }
 
 .brand-tag {
@@ -34,15 +44,24 @@
 }
 
 .primary-nav {
-  @apply flex flex-wrap items-center gap-1;
+  @apply flex flex-wrap items-center gap-0.5;
 }
 
 .nav-link {
-  @apply px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-slate-900/90 transition;
+  @apply relative px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors duration-200;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute left-3 right-3 -bottom-px h-0.5 rounded-full bg-rose-500 scale-x-0 origin-center transition-transform duration-300 ease-out;
 }
 
 .nav-link--active {
-  @apply text-white bg-slate-900 border border-slate-800 shadow-inner;
+  @apply text-white;
+}
+
+.nav-link--active::after {
+  @apply scale-x-100;
 }
 
 .session-controls {
@@ -50,7 +69,7 @@
 }
 
 .user-chip {
-  @apply inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-200;
+  @apply inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-200;
 }
 
 .status-dot {
@@ -58,19 +77,19 @@
 }
 
 .status-dot--active {
-  @apply bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)];
+  @apply bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)] animate-soft-pulse;
 }
 
 .session-user {
-  @apply font-mono text-xs font-medium text-slate-100 max-w-28 sm:max-w-40 truncate;
+  @apply text-xs font-medium text-slate-100 max-w-28 sm:max-w-40 truncate;
 }
 
 .header-btn {
-  @apply inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700/80 hover:border-slate-600 transition cursor-pointer whitespace-nowrap;
+  @apply inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-semibold border border-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95;
 }
 
 .header-btn--accent {
-  @apply bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white border-rose-400/40 shadow-md shadow-rose-950/70;
+  @apply bg-rose-600 hover:bg-rose-500 text-white border-transparent shadow-md shadow-rose-600/25 hover:shadow-rose-500/35 hover:-translate-y-px;
 }
 
 .app-main {
@@ -78,5 +97,5 @@
 }
 
 .role-tag {
-  @apply text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/70;
+  @apply text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25;
 }
